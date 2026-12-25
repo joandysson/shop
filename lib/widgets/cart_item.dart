@@ -27,13 +27,13 @@ class CartItem extends StatelessWidget {
               title: Text('Tem Certeza?'),
               content: Text('Quer remover o item do carrinho'),
               actions: [
-                FlatButton(
+                TextButton(
                   child: Text('Não'),
                   onPressed: () {
                     Navigator.of(ctx).pop(false);
                   },
                 ),
-                FlatButton(
+                TextButton(
                   child: Text('Sim'),
                   onPressed: () {
                     Navigator.of(ctx).pop(true);

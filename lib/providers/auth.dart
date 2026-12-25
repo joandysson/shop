@@ -31,8 +31,15 @@ class Auth with ChangeNotifier {
 
   Future<void> _authenticate(
       String email, String password, String urlSegment) async {
-    final url =
-        'https://identitytoolkit.googleapis.com/v1/accounts:$urlSegment?key=AIzaSyDbFtTGJk0NaNJ6-ECkoE66jr8FLT9FTlU';
+    const apiKey = String.fromEnvironment('FIREBASE_API_KEY');
+    if (apiKey.isEmpty) {
+      throw const AuthException('FIREBASE_API_KEY_NOT_CONFIGURED');
+    }
+    final url = Uri.https(
+      'identitytoolkit.googleapis.com',
+      '/v1/accounts:$urlSegment',
+      {'key': apiKey},
+    );
     final response = await http.post(
       url,
       body: json.encode({

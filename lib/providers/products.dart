@@ -21,11 +21,11 @@ class Products with ChangeNotifier {
       _items.where((prod) => prod.isFavorite).toList();
 
   Future<void> loadProducts() async {
-    final response = await http.get('$_baseUrl.json?auth=$_token');
+    final response = await http.get(Uri.parse('$_baseUrl.json?auth=$_token'));
     Map<String, dynamic> data = json.decode(response.body);
 
     final favResponse = await http
-        .get('${Constants.BASE_API_URL}/favorites/$_userId.json?auth=$_token');
+        .get(Uri.parse('${Constants.BASE_API_URL}/favorites/$_userId.json?auth=$_token'));
 
     final favMap = json.decode(favResponse.body);
 
@@ -50,7 +50,7 @@ class Products with ChangeNotifier {
 
   Future<void> addProduct(Product newProduct) async {
     final response = await http.post(
-      '$_baseUrl.json?auth=$_token',
+      Uri.parse('$_baseUrl.json?auth=$_token'),
       body: json.encode({
         'title': newProduct.title,
         'description': newProduct.description,
@@ -77,7 +77,7 @@ class Products with ChangeNotifier {
     final index = _items.indexWhere((prod) => prod.id == product.id);
     if (index >= 0) {
       await http.patch(
-        '$_baseUrl/${product.id}.json?auth=$_token',
+        Uri.parse('$_baseUrl/${product.id}.json?auth=$_token'),
         body: json.encode({
           'title': product.title,
           'description': product.description,
@@ -99,7 +99,7 @@ class Products with ChangeNotifier {
       notifyListeners();
 
       final response =
-          await http.delete('$_baseUrl/${product.id}.json?auth=$_token');
+          await http.delete(Uri.parse('$_baseUrl/${product.id}.json?auth=$_token'));
 
       if (response.statusCode >= 400) {
         _items.insert(index, product);

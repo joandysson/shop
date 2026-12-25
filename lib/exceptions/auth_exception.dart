@@ -1,5 +1,6 @@
 class AuthException implements Exception {
   static const Map<String, String> errors = {
+    "FIREBASE_API_KEY_NOT_CONFIGURED": "Configure a chave de API do Firebase",
     "EMAIL_EXISTS": "E-mail existente",
     "TOO_MANY_ATTEMPTS_TRY_LATER": "Muitas tentativas, tente mas tarde",
     "EMAIL_NOT_FOUND  ": "E-mail não encontrado",

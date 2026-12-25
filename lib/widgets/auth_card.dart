@@ -68,7 +68,7 @@ class _AuthCardState extends State<AuthCard>
               title: Text('Ocorreu um error'),
               content: Text(msg),
               actions: [
-                FlatButton(
+                TextButton(
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
@@ -191,27 +191,26 @@ class _AuthCardState extends State<AuthCard>
               if (isLoading)
                 CircularProgressIndicator()
               else
-                RaisedButton(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  color: Theme.of(context).primaryColor,
-                  textColor: Theme.of(context).primaryTextTheme.button.color,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 30.0,
-                    vertical: 8.0,
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    backgroundColor: Theme.of(context).primaryColor,
+                    foregroundColor: Theme.of(context).primaryTextTheme.button.color,
+                    padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 8.0),
                   ),
                   child: Text(
                     _authMode == AuthMode.Login ? 'ENTRAR' : 'REGISTRAR',
                   ),
                   onPressed: _submit,
                 ),
-              FlatButton(
+              TextButton(
                 onPressed: _switchAuthMode,
                 child: Text(
                   "ALTERNAR P/ ${_authMode == AuthMode.SignUp ? 'ENTRAR' : 'REGISTRAR'}",
                 ),
-                textColor: Theme.of(context).primaryColor,
+                style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
               )
             ],
           ),
