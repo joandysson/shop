@@ -33,7 +33,7 @@ class Product with ChangeNotifier {
       final url =
           '${Constants.BASE_API_URL}/favorites/$userId/$id.json?auth=$token';
       final response = await http.put(
-        url,
+        Uri.parse(url),
         body: json.encode(isFavorite),
       );
 

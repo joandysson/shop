@@ -76,9 +76,9 @@ class _OrderButtonState extends State<OrderButton> {
   Widget build(BuildContext context) {
     return isLoading
         ? CircularProgressIndicator()
-        : FlatButton(
+        : TextButton(
             child: Text('COMPRAR'),
-            textColor: Theme.of(context).primaryColor,
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
             onPressed: widget.cart.totalAmount == 0
                 ? null
                 : () async {

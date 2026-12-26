@@ -103,7 +103,7 @@ class _ProductFormState extends State<ProductForm> {
           title: Text('Ocorreu um erro'),
           content: Text('Erro inesperado ao salvar '),
           actions: [
-            FlatButton(
+            TextButton(
               child: Text('Fechar'),
               onPressed: () => Navigator.of(context).pop(),
             ),
